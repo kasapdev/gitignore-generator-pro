@@ -180,6 +180,8 @@
     } catch (e) { return false; }
   }
   document.addEventListener('keydown', function (e) {
+    // IME confirmation and keys already handled by a widget are not shortcuts.
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
     var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
     for (var i = 0; i < shortcuts.length; i++) {
